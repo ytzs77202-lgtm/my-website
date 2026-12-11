@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>متجر ألعاب ضحك | التجربة الأولية</title>
-  <!-- استدعاء خط تجوال العربي العصري -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <!-- استدعاء Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* زخرفة هندسية مستوحاة من الطابع السعودي (السدو والنجدي) */
     .saudi-pattern {
       background-color: #006C35;
       background-image: 
@@ -64,7 +61,6 @@
       );
     }
 
-    /* حركات انتقال ناعمة */
     .fade-in {
       animation: fadeIn 0.35s ease-out forwards;
     }
@@ -86,7 +82,6 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-emerald-900">
 
-  <!-- شريط تنبيه التجربة الأولية الثابت في الأعلى -->
   <div class="sticky top-0 z-50 bg-amber-500 text-slate-950 shadow-md">
     <div class="max-w-5xl mx-auto px-4 py-2 text-center text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
@@ -95,12 +90,10 @@
     <div class="saudi-border-strip"></div>
   </div>
 
-  <!-- شريط التنقل العلوي للمتجر (يظهر بعد تجاوز شاشة الترحيب) -->
   <header id="storeHeader" class="hidden bg-white/90 backdrop-blur border-b border-amber-100 sticky top-[46px] z-40">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <button onclick="navigateTo('catalog')" class="flex items-center gap-2.5 text-right group">
+      <button type="button" onclick="navigateTo('catalog')" class="flex items-center gap-2.5 text-right group">
         <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <!-- أيقونة ضحك / جلسة -->
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -112,10 +105,10 @@
       </button>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="navigateTo('welcome')" class="text-xs sm:text-sm text-gray-500 hover:text-emerald-800 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition">
+        <button type="button" onclick="navigateTo('welcome')" class="text-xs sm:text-sm text-gray-500 hover:text-emerald-800 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition">
           الرئيسية
         </button>
-        <button onclick="navigateTo('cart')" class="relative flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+        <button type="button" onclick="navigateTo('cart')" class="relative flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
@@ -126,15 +119,10 @@
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي المتغير حسب الشاشة -->
   <main class="flex-grow flex items-center justify-center px-4 py-8">
     
-    <!-- ========================================== -->
-    <!-- 1. شاشة الترحيب بالمتجر                    -->
-    <!-- ========================================== -->
     <section id="screen-welcome" class="w-full max-w-2xl fade-in">
       <div class="bg-white rounded-3xl shadow-xl border border-amber-100 overflow-hidden">
-        <!-- ترويسة مزخرفة -->
         <div class="saudi-pattern p-8 sm:p-12 text-center text-white relative">
           <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-amber-400 text-emerald-950 shadow-lg mb-5 transform -rotate-3 border-4 border-white/30">
             <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -152,7 +140,6 @@
           </p>
         </div>
 
-        <!-- جسم الترحيب وزر البدء -->
         <div class="p-6 sm:p-10 text-center bg-gradient-to-b from-white to-amber-50/50">
           <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8 text-xs sm:text-sm">
             <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
@@ -169,7 +156,7 @@
             </div>
           </div>
 
-          <button type="button" onclick="navigateTo('catalog')" class="pulse-slow w-full sm:w-72 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xl py-4 px-8 rounded-2xl shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-3 mx-auto cursor-pointer">
+          <button id="startBtn" type="button" onclick="handleStartClick(event)" class="pulse-slow w-full sm:w-72 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xl py-4 px-8 rounded-2xl shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-3 mx-auto cursor-pointer">
             <span>ابدأ</span>
             <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -179,9 +166,6 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 2. شاشة عرض الألعاب المتاحة                -->
-    <!-- ========================================== -->
     <section id="screen-catalog" class="hidden w-full max-w-4xl fade-in">
       <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
@@ -192,10 +176,8 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- بطاقة اللعبة الأولى: جاسوس الشركة -->
         <div class="bg-white rounded-3xl shadow-md hover:shadow-xl border-2 border-emerald-600/20 overflow-hidden transition flex flex-col justify-between group">
           <div>
-            <!-- غلاف اللعبة -->
             <div class="saudi-pattern p-6 text-white relative">
               <div class="flex justify-between items-start mb-4">
                 <span class="bg-amber-400 text-emerald-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
@@ -216,7 +198,6 @@
               </div>
             </div>
 
-            <!-- نبذة سريعة -->
             <div class="p-6">
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 الموظفون يعرفون معلومة سرية عن شركة خيالية، والجاسوس بينكم يحاول يمثل إنه فاهم ويسرق المعلومة للعصابة!
@@ -234,7 +215,7 @@
               <span class="text-xs text-gray-400 block">تبدأ من</span>
               <span class="text-xl font-black text-emerald-800">20 ريال <span class="text-xs font-normal text-gray-500">/ أسبوعيًا</span></span>
             </div>
-            <button onclick="navigateTo('details')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
+            <button type="button" onclick="navigateTo('details')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
               <span>التفاصيل والشراء</span>
               <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -243,7 +224,6 @@
           </div>
         </div>
 
-        <!-- بطاقة الإضافات المستقبلية: ألعاب إضافية قريبًا -->
         <div class="bg-gray-50 rounded-3xl border-2 border-dashed border-gray-300 p-6 flex flex-col items-center justify-center text-center min-h-[280px]">
           <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mb-4">
             🎲
@@ -259,11 +239,8 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 3. شاشة مواصفات اللعبة وخيارات الوصول       -->
-    <!-- ========================================== -->
     <section id="screen-details" class="hidden w-full max-w-4xl fade-in">
-      <button onclick="navigateTo('catalog')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition">
+      <button type="button" onclick="navigateTo('catalog')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
@@ -271,7 +248,6 @@
       </button>
 
       <div class="bg-white rounded-3xl shadow-lg border border-amber-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <!-- العمود الأيمن: المواصفات وطريقة اللعب -->
         <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-l border-gray-100">
           <div class="flex items-center gap-3 mb-4">
             <span class="text-4xl">🕵️‍♂️</span>
@@ -306,12 +282,10 @@
           </ul>
         </div>
 
-        <!-- العمود الأيسر: اختيار النسخة وباقة الوصول -->
         <div class="lg:col-span-5 p-6 sm:p-8 bg-amber-50/40 flex flex-col justify-between">
           <div>
             <h3 class="font-extrabold text-lg text-gray-900 mb-4">خصّص نسختك</h3>
 
-            <!-- 1. اختيار نوع النسخة (أونلاين / أوفلاين) -->
             <div class="mb-5">
               <label class="block text-xs font-bold text-gray-600 mb-2">1. اختر وضع اللعب:</label>
               <div class="grid grid-cols-2 gap-2.5">
@@ -326,7 +300,6 @@
               </div>
             </div>
 
-            <!-- 2. اختيار طريقة الوصول (أسبوعي / دائم) -->
             <div class="mb-6">
               <label class="block text-xs font-bold text-gray-600 mb-2">2. اختر طريقة الوصول:</label>
               <div class="space-y-2.5">
@@ -352,14 +325,13 @@
             </div>
           </div>
 
-          <!-- ملخص السعر وزر الإضافة للسلة -->
           <div class="pt-4 border-t border-amber-200/80">
             <div class="flex items-center justify-between mb-4">
               <span class="text-sm font-bold text-gray-600">الإجمالي المحدد:</span>
               <span id="total-selected-price" class="text-2xl font-black text-emerald-800">65 ريال</span>
             </div>
 
-            <button onclick="addToCartAndGo()" class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-2">
+            <button type="button" onclick="addToCartAndGo()" class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
@@ -370,7 +342,31 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 4. شاشة السلة والدفع التجريبي الوهمي        -->
-    <!-- ========================================== -->
-    <
+    <section id="screen-cart" class="hidden w-full max-w-2xl fade-in">
+      <button type="button" onclick="navigateTo('details')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        <span>تعديل خيارات اللعبة</span>
+      </button>
+
+      <div class="bg-white rounded-3xl shadow-lg border border-amber-100 p-6 sm:p-8">
+        <h2 class="text-2xl font-black text-gray-900 mb-6 flex items-center gap-2">
+          <span>🛒</span>
+          <span>سلة المشتريات والدفع التجريبي</span>
+        </h2>
+
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-extrabold text-gray-900 text-base">لعبة جاسوس الشركة 🕵️‍♂️</span>
+            <span id="cart-item-price" class="font-black text-emerald-800 text-lg">65 ريال</span>
+          </div>
+          <p id="cart-item-summary" class="text-xs text-gray-600 font-medium">
+            الوضع: أونلاين • الباقة: شراء دائم
+          </p>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm font-extrabold text-gray-800 mb-2">اختر نظام جهازك للتحميل:</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type=
