@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر ألعاب ضحك | التجربة الأولية</title>
+  <title>متجر ألعاب جمعتنا | التجربة الأولية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -69,15 +69,6 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    .pulse-slow {
-      animation: pulseSlow 2.5s infinite;
-    }
-
-    @keyframes pulseSlow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-emerald-900">
@@ -87,31 +78,43 @@
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
       <span>نسخة تجربة أولية (Sandbox) — الدفع واللعبة المبدئية للمحاكاة فقط وليست حقيقية</span>
     </div>
+    <div class="bg-emerald-950 text-amber-50 border-b border-amber-500/30">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-amber-300">خدمة العملاء: 0550140855</span>
+        <div class="flex items-center gap-2">
+          <a href="https://wa.me/966550140855?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%AC%D9%85%D8%B9%D8%AA%D9%86%D8%A7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1 rounded-lg transition">
+            <span>💬 واتساب</span>
+          </a>
+          <a href="tel:0550140855" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-3 py-1 rounded-lg transition">
+            <span>📞 اتصال</span>
+          </a>
+        </div>
+      </div>
+    </div>
     <div class="saudi-border-strip"></div>
   </div>
 
-  <header id="storeHeader" class="hidden bg-white/90 backdrop-blur border-b border-amber-100 sticky top-[46px] z-40">
+  <header id="storeHeader" class="hidden bg-white/90 backdrop-blur border-b border-amber-100 sticky top-[82px] z-40">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <button type="button" onclick="navigateTo('catalog')" class="flex items-center gap-2.5 text-right group">
+      <button type="button" onclick="navigateTo('catalog')" class="flex items-center gap-2.5 text-right group cursor-pointer">
         <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <span class="text-xl">🎲</span>
         </div>
         <div>
-          <span class="font-extrabold text-lg text-emerald-900 block leading-none">ألعاب ضحك</span>
+          <span class="font-extrabold text-lg text-emerald-900 block leading-none">ألعاب جمعتنا</span>
           <span class="text-[11px] text-amber-700 font-medium">ألعاب جلسات باللهجة السعودية</span>
         </div>
       </button>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="navigateTo('welcome')" class="text-xs sm:text-sm text-gray-500 hover:text-emerald-800 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition">
+        <button type="button" id="storeAudioToggleBtn" onclick="toggleStoreAudio()" class="text-xs sm:text-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold px-2.5 py-1.5 rounded-lg border border-emerald-200 transition cursor-pointer" title="تشغيل أو كتم صوت العود والخلفية">
+          <span id="storeAudioToggleIcon">🪕 العود: شغال</span>
+        </button>
+        <button type="button" onclick="initStore()" class="text-xs sm:text-sm text-gray-500 hover:text-emerald-800 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition cursor-pointer">
           الرئيسية
         </button>
-        <button type="button" onclick="navigateTo('cart')" class="relative flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-          </svg>
+        <button type="button" onclick="navigateTo('cart')" class="relative flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition cursor-pointer">
+          <span>🛒</span>
           <span>السلة</span>
           <span id="cartBadge" class="hidden bg-emerald-700 text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center">1</span>
         </button>
@@ -120,48 +123,33 @@
   </header>
 
   <main class="flex-grow flex items-center justify-center px-4 py-8">
-    
     <section id="screen-welcome" class="w-full max-w-2xl fade-in">
       <div class="bg-white rounded-3xl shadow-xl border border-amber-100 overflow-hidden">
         <div class="saudi-pattern p-8 sm:p-12 text-center text-white relative">
-          <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-amber-400 text-emerald-950 shadow-lg mb-5 transform -rotate-3 border-4 border-white/30">
-            <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-amber-400 text-emerald-950 shadow-lg mb-5 transform -rotate-3 border-4 border-white/30 text-5xl">
+            🪕
           </div>
           <div class="inline-block bg-white/15 backdrop-blur-sm px-4 py-1 rounded-full text-xs font-bold tracking-wide mb-3 border border-white/20">
             تجربة أولية • نسخة معاينة المتجر
           </div>
           <h1 class="text-3xl sm:text-5xl font-black mb-3 leading-tight">
-            حياك الله في متجر ألعاب ضحك
+            مرحبا بك في متجر ألعاب جمعتنا
           </h1>
           <p class="text-emerald-100 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
-            ألعاب ترفيهية جماعية باللهجة السعودية تولّع الجلسات وتجمع الكل على الضحك والحماس — أونلاين وأوفلاين!
+            شاشة الترحيب والتحميل قبل الدخول التلقائي إلى المتجر مع صوت العود الخفيف.
           </p>
         </div>
 
         <div class="p-6 sm:p-10 text-center bg-gradient-to-b from-white to-amber-50/50">
-          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8 text-xs sm:text-sm">
-            <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
-              <span class="block text-xl mb-1">🇸🇦</span>
-              <span class="font-bold text-gray-800">لهجة سعودية</span>
-            </div>
-            <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
-              <span class="block text-xl mb-1">👥</span>
-              <span class="font-bold text-gray-800">لعب جماعي</span>
-            </div>
-            <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
-              <span class="block text-xl mb-1">📶</span>
-              <span class="font-bold text-gray-800">أونلاين وأوفلاين</span>
-            </div>
+          <div class="inline-flex items-center gap-2.5 bg-emerald-50 text-emerald-900 border border-emerald-200 px-5 py-3 rounded-2xl text-sm font-extrabold mb-4">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping"></span>
+            <span id="welcomeVoiceStatus">مرحبا بك — الدخول خلال <span id="welcomeCountdown">15</span> ثانية...</span>
           </div>
-
-          <button id="startBtn" type="button" onclick="handleStartClick(event)" class="pulse-slow w-full sm:w-72 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xl py-4 px-8 rounded-2xl shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-3 mx-auto cursor-pointer">
-            <span>ابدأ</span>
-            <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
+          <div>
+            <button type="button" onclick="enterCatalogFromWelcome()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm px-6 py-3 rounded-2xl shadow transition cursor-pointer">
+              ادخل المتجر الآن
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -176,37 +164,25 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-3xl shadow-md hover:shadow-xl border-2 border-emerald-600/20 overflow-hidden transition flex flex-col justify-between group">
+        <div class="bg-white rounded-3xl shadow-md hover:shadow-xl border-2 border-emerald-600/20 overflow-hidden transition flex flex-col justify-between">
           <div>
-            <div class="saudi-pattern p-6 text-white relative">
+            <div class="saudi-pattern p-6 text-white">
               <div class="flex justify-between items-start mb-4">
-                <span class="bg-amber-400 text-emerald-950 text-xs font-black px-3 py-1 rounded-full shadow-sm">
-                  متاحة الآن
-                </span>
-                <span class="bg-black/25 backdrop-blur-xs text-xs px-2.5 py-1 rounded-lg">
-                  +50 معلومة سرية
-                </span>
+                <span class="bg-amber-400 text-emerald-950 text-xs font-black px-3 py-1 rounded-full">متاحة الآن</span>
+                <span class="bg-black/25 text-xs px-2.5 py-1 rounded-lg">+50 معلومة سرية</span>
               </div>
               <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl border border-white/20">
-                  🕵️‍♂️
-                </div>
+                <div class="w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center text-3xl border border-white/20">🕵️‍♂️</div>
                 <div>
                   <h3 class="text-2xl font-black">جاسوس الشركة</h3>
                   <p class="text-emerald-100 text-sm">كشف الدخيل وسط الموظفين!</p>
                 </div>
               </div>
             </div>
-
             <div class="p-6">
-              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+              <p class="text-gray-600 text-sm leading-relaxed">
                 الموظفون يعرفون معلومة سرية عن شركة خيالية، والجاسوس بينكم يحاول يمثل إنه فاهم ويسرق المعلومة للعصابة!
               </p>
-              <div class="flex flex-wrap gap-2 text-xs font-bold text-gray-700">
-                <span class="bg-gray-100 px-2.5 py-1 rounded-lg">🔊 مؤثرات صوتية</span>
-                <span class="bg-gray-100 px-2.5 py-1 rounded-lg">🔄 تبديل أدوار</span>
-                <span class="bg-gray-100 px-2.5 py-1 rounded-lg">🎨 زخارف سعودية</span>
-              </div>
             </div>
           </div>
 
@@ -215,158 +191,220 @@
               <span class="text-xs text-gray-400 block">تبدأ من</span>
               <span class="text-xl font-black text-emerald-800">20 ريال <span class="text-xs font-normal text-gray-500">/ أسبوعيًا</span></span>
             </div>
-            <button type="button" onclick="navigateTo('details')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
-              <span>التفاصيل والشراء</span>
-              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+            <button type="button" onclick="navigateTo('details')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-3 rounded-xl shadow transition cursor-pointer">
+              التفاصيل والشراء
             </button>
           </div>
-        </div>
-
-        <div class="bg-gray-50 rounded-3xl border-2 border-dashed border-gray-300 p-6 flex flex-col items-center justify-center text-center min-h-[280px]">
-          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mb-4">
-            🎲
-          </div>
-          <span class="bg-amber-200/70 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
-            قريبًا • إضافات مستقبلية
-          </span>
-          <h3 class="text-xl font-extrabold text-gray-800 mb-2">ألعاب جلسات إضافية</h3>
-          <p class="text-gray-500 text-sm max-w-xs leading-relaxed">
-            نجهز لكم مجموعة ألعاب جماعية جديدة باللهجة السعودية وحزم معلومات إضافية قريبًا في المتجر.
-          </p>
         </div>
       </div>
     </section>
 
     <section id="screen-details" class="hidden w-full max-w-4xl fade-in">
-      <button type="button" onclick="navigateTo('catalog')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-        <span>الرجوع للألعاب المتاحة</span>
+      <button type="button" onclick="navigateTo('catalog')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition cursor-pointer">
+        <span>→ الرجوع للألعاب المتاحة</span>
       </button>
 
-      <div class="bg-white rounded-3xl shadow-lg border border-amber-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-l border-gray-100">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-4xl">🕵️‍♂️</span>
-            <div>
-              <h2 class="text-2xl sm:text-3xl font-black text-gray-900">جاسوس الشركة</h2>
-              <p class="text-sm text-emerald-700 font-bold">لعبة ذكاء وتمثيل جماعية للجلسات</p>
-            </div>
+      <div class="bg-white rounded-3xl shadow-lg border border-amber-100 p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">🕵️‍♂️</span>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900">جاسوس الشركة</h2>
+            <p class="text-sm text-emerald-700 font-bold">اختر الوضع والباقة ثم أضفها للسلة</p>
           </div>
-
-          <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
-            تبدأ اللعبة بشاشة ترحيب «يا هلا فيك»، ثم يدخل اللاعبون أسماءهم وتبدأ الجولة! تتوزع الأدوار سرًا بين موظفي الشركة الخيالية وجاسوس يحاول كشف سرهم دون أن ينكشف.
-          </p>
-
-          <h3 class="font-extrabold text-gray-900 mb-3 text-base">مميزات ومواصفات اللعبة:</h3>
-          <ul class="space-y-3 text-sm text-gray-700">
-            <li class="flex items-start gap-2.5 bg-amber-50/70 p-3 rounded-xl">
-              <span class="text-emerald-700 font-black mt-0.5">✓</span>
-              <span><strong>معلومات سرية متجددة:</strong> أكثر من 50 معلومة متنوعة لشركات خيالية تتغير في كل جولة حتى لا تُحفظ.</span>
-            </li>
-            <li class="flex items-start gap-2.5 bg-amber-50/70 p-3 rounded-xl">
-              <span class="text-emerald-700 font-black mt-0.5">✓</span>
-              <span><strong>تبديل تلقائي للأدوار:</strong> تتبدل أدوار الموظفين والجاسوس بين الجولات ليعيش الجميع الحماس.</span>
-            </li>
-            <li class="flex items-start gap-2.5 bg-amber-50/70 p-3 rounded-xl">
-              <span class="text-emerald-700 font-black mt-0.5">✓</span>
-              <span><strong>هوية وأصوات تفاعلية:</strong> مؤثرات صوتية ممتعة وزخارف بطابع سعودي أصيل للزينة وإضفاء جو الجلسة.</span>
-            </li>
-            <li class="flex items-start gap-2.5 bg-amber-50/70 p-3 rounded-xl">
-              <span class="text-emerald-700 font-black mt-0.5">✓</span>
-              <span><strong>دعم الأجهزة:</strong> متوفرة بنسخة Android (APK) ونسخة iOS لأجهزة آيفون.</span>
-            </li>
-          </ul>
         </div>
 
-        <div class="lg:col-span-5 p-6 sm:p-8 bg-amber-50/40 flex flex-col justify-between">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" id="btn-mode-online" onclick="selectMode('online')" class="p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-right cursor-pointer">
+            <span class="block font-extrabold text-sm text-emerald-950">🌐 أونلاين</span>
+            <span class="block text-xs text-emerald-700 mt-0.5">السعر الأساسي</span>
+          </button>
+          <button type="button" id="btn-mode-offline" onclick="selectMode('offline')" class="p-3.5 rounded-2xl border-2 border-gray-200 bg-white text-right cursor-pointer">
+            <span class="block font-extrabold text-sm text-gray-800">📴 أوفلاين</span>
+            <span class="block text-xs text-amber-700 mt-0.5">بدون نت (+15 ريال)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" id="btn-plan-weekly" onclick="selectPlan('weekly')" class="p-4 rounded-2xl border-2 border-gray-200 bg-white flex items-center justify-between cursor-pointer">
+            <span class="font-extrabold text-sm text-gray-900">اشتراك أسبوعي</span>
+            <span id="price-weekly-label" class="font-black text-base text-emerald-800">20 ريال</span>
+          </button>
+          <button type="button" id="btn-plan-lifetime" onclick="selectPlan('lifetime')" class="p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center justify-between cursor-pointer">
+            <span class="font-extrabold text-sm text-emerald-950">شراء دائم</span>
+            <span id="price-lifetime-label" class="font-black text-base text-emerald-900">65 ريال</span>
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-amber-200/80 flex items-center justify-between">
           <div>
-            <h3 class="font-extrabold text-lg text-gray-900 mb-4">خصّص نسختك</h3>
-
-            <div class="mb-5">
-              <label class="block text-xs font-bold text-gray-600 mb-2">1. اختر وضع اللعب:</label>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" id="btn-mode-online" onclick="selectMode('online')" class="p-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-right transition">
-                  <span class="block font-extrabold text-sm text-emerald-950">🌐 أونلاين</span>
-                  <span class="block text-[11px] text-emerald-700 mt-0.5">السعر الأساسي</span>
-                </button>
-                <button type="button" id="btn-mode-offline" onclick="selectMode('offline')" class="p-3 rounded-2xl border-2 border-gray-200 bg-white text-right transition hover:border-amber-300">
-                  <span class="block font-extrabold text-sm text-gray-800">📴 أوفلاين</span>
-                  <span class="block text-[11px] text-amber-700 mt-0.5">بدون نت (+15 ريال)</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="mb-6">
-              <label class="block text-xs font-bold text-gray-600 mb-2">2. اختر طريقة الوصول:</label>
-              <div class="space-y-2.5">
-                <button type="button" id="btn-plan-weekly" onclick="selectPlan('weekly')" class="w-full p-3.5 rounded-2xl border-2 border-gray-200 bg-white flex items-center justify-between transition hover:border-amber-300">
-                  <div class="text-right">
-                    <span class="block font-extrabold text-sm text-gray-900">اشتراك أسبوعي</span>
-                    <span class="block text-[11px] text-gray-500">وصول كامل لمدة 7 أيام</span>
-                  </div>
-                  <span id="price-weekly-label" class="font-black text-base text-emerald-800">20 ريال</span>
-                </button>
-
-                <button type="button" id="btn-plan-lifetime" onclick="selectPlan('lifetime')" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center justify-between transition">
-                  <div class="text-right">
-                    <div class="flex items-center gap-1.5">
-                      <span class="font-extrabold text-sm text-emerald-950">شراء دائم</span>
-                      <span class="bg-amber-400 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full">الأكثر توفيرًا</span>
-                    </div>
-                    <span class="block text-[11px] text-emerald-700">تملك اللعبة للأبد مع التحديثات</span>
-                  </div>
-                  <span id="price-lifetime-label" class="font-black text-base text-emerald-900">65 ريال</span>
-                </button>
-              </div>
-            </div>
+            <span class="text-xs text-gray-500 block">الإجمالي المحدد</span>
+            <span id="total-selected-price" class="text-2xl font-black text-emerald-800">65 ريال</span>
           </div>
-
-          <div class="pt-4 border-t border-amber-200/80">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-sm font-bold text-gray-600">الإجمالي المحدد:</span>
-              <span id="total-selected-price" class="text-2xl font-black text-emerald-800">65 ريال</span>
-            </div>
-
-            <button type="button" onclick="addToCartAndGo()" class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-700/20 transition flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              <span>إضافة إلى السلة والمتابعة</span>
-            </button>
-          </div>
+          <button type="button" onclick="addToCartAndGo()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow transition cursor-pointer">
+            إضافة إلى السلة والمتابعة
+          </button>
         </div>
       </div>
     </section>
 
     <section id="screen-cart" class="hidden w-full max-w-2xl fade-in">
-      <button type="button" onclick="navigateTo('details')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-        <span>تعديل خيارات اللعبة</span>
+      <button type="button" onclick="navigateTo('details')" class="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-gray-600 hover:text-emerald-800 transition cursor-pointer">
+        <span>→ تعديل خيارات اللعبة</span>
       </button>
-
-      <div class="bg-white rounded-3xl shadow-lg border border-amber-100 p-6 sm:p-8">
-        <h2 class="text-2xl font-black text-gray-900 mb-6 flex items-center gap-2">
-          <span>🛒</span>
-          <span>سلة المشتريات والدفع التجريبي</span>
-        </h2>
-
-        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 mb-6">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-extrabold text-gray-900 text-base">لعبة جاسوس الشركة 🕵️‍♂️</span>
-            <span id="cart-item-price" class="font-black text-emerald-800 text-lg">65 ريال</span>
+      <div class="bg-white rounded-3xl shadow-lg border border-amber-100 p-6 sm:p-8 space-y-5">
+        <h2 class="text-2xl font-black text-gray-900">🛒 سلة المشتريات والدفع التجريبي</h2>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="font-extrabold text-gray-900 text-base block">لعبة جاسوس الشركة 🕵️‍♂️</span>
+            <span id="cart-item-summary" class="text-xs text-gray-600 font-medium">الوضع: أونلاين • الباقة: شراء دائم</span>
           </div>
-          <p id="cart-item-summary" class="text-xs text-gray-600 font-medium">
-            الوضع: أونلاين • الباقة: شراء دائم
-          </p>
+          <span id="cart-item-price" class="font-black text-emerald-800 text-lg">65 ريال</span>
         </div>
+        <button type="button" onclick="navigateTo('catalog')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3.5 rounded-2xl shadow transition cursor-pointer">
+          متابعة التسوق
+        </button>
+      </div>
+    </section>
+  </main>
 
-        <div class="mb-6">
-          <label class="block text-sm font-extrabold text-gray-800 mb-2">اختر نظام جهازك للتحميل:</label>
-          <div class="grid grid-cols-2 gap-3">
-            <button type=
+  <footer class="bg-white border-t border-amber-100 py-5 px-4 text-center text-xs text-gray-500">
+    <p class="font-bold text-gray-700">متجر ألعاب جمعتنا • تجربة أولية (Sandbox)</p>
+  </footer>
+
+  <script>
+    const state = {
+      mode: 'online',
+      plan: 'lifetime'
+    };
+
+    function getPrices() {
+      const offlineExtra = state.mode === 'offline' ? 15 : 0;
+      const weekly = 20 + offlineExtra;
+      const lifetime = 65 + offlineExtra;
+      const current = state.plan === 'weekly' ? weekly : lifetime;
+      return { weekly, lifetime, current };
+    }
+
+    function updatePriceUI() {
+      const prices = getPrices();
+      const weeklyEl = document.getElementById('price-weekly-label');
+      const lifetimeEl = document.getElementById('price-lifetime-label');
+      const totalEl = document.getElementById('total-selected-price');
+      const cartPriceEl = document.getElementById('cart-item-price');
+      const cartSummaryEl = document.getElementById('cart-item-summary');
+
+      if (weeklyEl) weeklyEl.textContent = prices.weekly + ' ريال';
+      if (lifetimeEl) lifetimeEl.textContent = prices.lifetime + ' ريال';
+      if (totalEl) totalEl.textContent = prices.current + ' ريال';
+      if (cartPriceEl) cartPriceEl.textContent = prices.current + ' ريال';
+      if (cartSummaryEl) {
+        cartSummaryEl.textContent = 'الوضع: ' + (state.mode === 'online' ? 'أونلاين' : 'أوفلاين') + ' • الباقة: ' + (state.plan === 'weekly' ? 'اشتراك أسبوعي' : 'شراء دائم');
+      }
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      const onlineBtn = document.getElementById('btn-mode-online');
+      const offlineBtn = document.getElementById('btn-mode-offline');
+      if (onlineBtn && offlineBtn) {
+        onlineBtn.className = mode === 'online'
+          ? 'p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-right cursor-pointer'
+          : 'p-3.5 rounded-2xl border-2 border-gray-200 bg-white text-right cursor-pointer';
+        offlineBtn.className = mode === 'offline'
+          ? 'p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-right cursor-pointer'
+          : 'p-3.5 rounded-2xl border-2 border-gray-200 bg-white text-right cursor-pointer';
+      }
+      updatePriceUI();
+    }
+
+    function selectPlan(plan) {
+      state.plan = plan;
+      const weeklyBtn = document.getElementById('btn-plan-weekly');
+      const lifetimeBtn = document.getElementById('btn-plan-lifetime');
+      if (weeklyBtn && lifetimeBtn) {
+        weeklyBtn.className = plan === 'weekly'
+          ? 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center justify-between cursor-pointer'
+          : 'p-4 rounded-2xl border-2 border-gray-200 bg-white flex items-center justify-between cursor-pointer';
+        lifetimeBtn.className = plan === 'lifetime'
+          ? 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center justify-between cursor-pointer'
+          : 'p-4 rounded-2xl border-2 border-gray-200 bg-white flex items-center justify-between cursor-pointer';
+      }
+      updatePriceUI();
+    }
+
+    function addToCartAndGo() {
+      const badge = document.getElementById('cartBadge');
+      if (badge) badge.classList.remove('hidden');
+      updatePriceUI();
+      navigateTo('cart');
+    }
+
+    function navigateTo(screenName) {
+      const allScreens = document.querySelectorAll('main > section[id^="screen-"]');
+      allScreens.forEach((sec) => {
+        sec.classList.add('hidden');
+        sec.style.display = 'none';
+      });
+      const targetScreen = document.getElementById('screen-' + screenName);
+      if (targetScreen) {
+        targetScreen.classList.remove('hidden');
+        targetScreen.style.display = 'block';
+      }
+      const storeHeader = document.getElementById('storeHeader');
+      if (storeHeader) {
+        if (screenName === 'welcome') {
+          storeHeader.classList.add('hidden');
+          storeHeader.style.display = 'none';
+        } else {
+          storeHeader.classList.remove('hidden');
+          storeHeader.style.display = 'block';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let welcomeRedirectTimer = null;
+    let welcomeCountdownInterval = null;
+    let welcomeHasEnteredCatalog = false;
+    let storeAudioCtx = null;
+    let storeAudioMuted = false;
+    let oudLoopTimer = null;
+    let oudPlaying = false;
+
+    function ensureStoreAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!storeAudioCtx) storeAudioCtx = new AudioCtx();
+        if (storeAudioCtx.state === 'suspended') {
+          storeAudioCtx.resume().catch(() => {});
+        }
+        return storeAudioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function playButtonClickSound(freq = 640) {
+      if (storeAudioMuted) return;
+      const ctx = ensureStoreAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.06);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      } catch (_) {}
+    }
+
+    function pluckOudString(freq, duration = 1.45, peakGain = 0.042, delaySec = 0) {
+      if (storeAudioMuted) return;
